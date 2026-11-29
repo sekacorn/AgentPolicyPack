@@ -1,6 +1,6 @@
 # NIST informative mapping
 
-Status: **draft for owner review.**
+Status: **accepted by the owner (2026-11-29).** Re-check on every release (see Maintenance).
 
 This page is an **informative mapping**. It shows where released AgentPolicyPack
 features may be relevant to:
@@ -21,13 +21,14 @@ doesn't do (see "Not covered").
 ## Scope and sources
 
 - **Features:** only those in the released package `agentpolicypack 0.2.0b1`
-  (tag `v0.2.0b1`). Features on `main` that are not yet released are listed under
+  (tag `v0.2.0b1`). The PyPI files were uploaded on 2026-08-12 by the release
+  workflow run that the `v0.2.0b1` tag push triggered. Features on `main` that are not yet released are listed under
   "Not mapped yet" and are left out of the tables.
 - **AI RMF:** NIST AI 100-1, *Artificial Intelligence Risk Management Framework
-  (AI RMF 1.0)*. Subcategory IDs follow the AI RMF Core. Wording was checked
-  against the subcategory headings in the NIST AIRC AI RMF Playbook. NIST says a
-  revision of the AI RMF is in progress. This page maps against 1.0 only. The AI
-  RMF is intended for voluntary use.
+  (AI RMF 1.0)*, January 2023. Subcategory IDs follow the AI RMF Core. The quoted
+  subcategory text was checked against the Core tables in the NIST AI 100-1 PDF.
+  NIST says a revision of the AI RMF is in progress. This page maps against 1.0
+  only. The framework describes itself as voluntary.
 - **SP 800-53:** NIST SP 800-53 Rev. 5, *Security and Privacy Controls for
   Information Systems and Organizations*. Control IDs and titles were checked
   against NIST's OSCAL catalog for Rev. 5 (catalog release 5.2.0). Enhancements
@@ -60,31 +61,31 @@ AgentPolicyPack doesn't block, log, store, notify or review anything by itself.
 
 | Subcategory | Relevant features | Note |
 |---|---|---|
-| GOVERN 1.4: the risk management process and its outcomes are established through transparent policies, procedures and other controls | F2, F8, F9 | Rules are readable, version-controlled data with digests and tests. Partial: a bundle states the rules only for the agent actions it covers. |
-| GOVERN 3.2: policies and procedures define and differentiate roles and responsibilities for human-AI configurations and oversight | F4, F6 | Subject role targets and the `require_review` effect can state which actions need a human. Who reviews, and how, is decided outside this library. |
-| GOVERN 6.1: policies and procedures address AI risks associated with third-party entities | F4 | Model and provider targets (name, trust level, hosting) can restrict which third-party models a request may use. Partial. |
+| GOVERN 1.4: "The risk management process and its outcomes are established through transparent policies, procedures, and other controls based on organizational risk priorities." | F2, F8, F9 | Rules are readable, version-controlled data with digests and tests. Partial: a bundle states the rules only for the agent actions it covers. |
+| GOVERN 3.2: "Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems." | F4, F6 | Subject role targets and the `require_review` effect can state which actions need a human. Who reviews, and how, is decided outside this library. |
+| GOVERN 6.1: "Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third-party's intellectual property or other rights." | F4 | Model and provider targets (name, trust level, hosting) can restrict which third-party models a request may use. Partial. |
 
 ### MAP
 
 | Subcategory | Relevant features | Note |
 |---|---|---|
-| MAP 3.5: processes for human oversight are defined, assessed and documented | F6, F9 | `require_review` rules, plus embedded tests that assert when review is required, document an oversight rule and check it. They don't check the review process itself. |
-| MAP 4.2: internal risk controls for components of the AI system, including third-party AI technologies, are identified and documented | F4, F7, F8 | A bundle identifies the controls applied to tools, models and providers. Its digest identifies the exact version. Partial. |
+| MAP 3.5: "Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function." | F6, F9 | `require_review` rules, plus embedded tests that assert when review is required, document an oversight rule and check it. They don't check the review process itself. |
+| MAP 4.2: "Internal risk controls for components of the AI system, including third-party AI technologies, are identified and documented." | F4, F7, F8 | A bundle identifies the controls applied to tools, models and providers. Its digest identifies the exact version. Partial. |
 
 ### MEASURE
 
 | Subcategory | Relevant features | Note |
 |---|---|---|
-| MEASURE 2.1: test sets, metrics, and details about the tools used during test, evaluation, validation and verification are documented | F9, F10 | Applies to testing the **policy layer** only: embedded tests, coverage and request batches. It is not TEVV of a model or of the AI system. |
-| MEASURE 2.8: risks associated with transparency and accountability are examined and documented | F8 | Each decision carries the matched policy IDs, the controlling policy, reasons, and bundle and request digests. A caller can keep these as an explanation of the decision. Partial. |
+| MEASURE 2.1: "Test sets, metrics, and details about the tools used during TEVV are documented." | F9, F10 | Applies to testing the **policy layer** only: embedded tests, coverage and request batches. It is not TEVV of a model or of the AI system. |
+| MEASURE 2.8: "Risks associated with transparency and accountability – as identified in the MAP function – are examined and documented." | F8 | Each decision carries the matched policy IDs, the controlling policy, reasons, and bundle and request digests. A caller can keep these as an explanation of the decision. Partial. |
 
 ### MANAGE
 
 | Subcategory | Relevant features | Note |
 |---|---|---|
-| MANAGE 1.3: responses to high-priority AI risks are developed, planned and documented (options include mitigating, transferring, avoiding or accepting) | F6, F7 | Rules can record a chosen response: `deny` (avoid), `limit`, `redact` or `require_review` (mitigate), `log_only` (accept, with a record). The risk analysis that picks the response is outside this library. |
-| MANAGE 2.4: mechanisms are in place, and responsibilities assigned, to supersede, disengage or deactivate AI systems whose performance is inconsistent with intended use | F3, F6 | `deny` rules and deny-by-default can tell a caller to stop an action. Partial: the caller has to obey, and the library can't detect performance problems. |
-| MANAGE 3.1: AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented | F4, F8 | Only the "risk controls are applied and documented" part, for model and provider use. No monitoring. |
+| MANAGE 1.3: "Responses to the AI risks deemed high priority, as identified by the MAP function, are developed, planned, and documented. Risk response options can include mitigating, transferring, avoiding, or accepting." | F6, F7 | Rules can record a chosen response: `deny` (avoid), `limit`, `redact` or `require_review` (mitigate), `log_only` (accept, with a record). The risk analysis that picks the response is outside this library. |
+| MANAGE 2.4: "Mechanisms are in place and applied, and responsibilities are assigned and understood, to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use." | F3, F6 | `deny` rules and deny-by-default can tell a caller to stop an action. Partial: the caller has to obey, and the library can't detect performance problems. |
+| MANAGE 3.1: "AI risks and benefits from third-party resources are regularly monitored, and risk controls are applied and documented." | F4, F8 | Only the "risk controls are applied and documented" part, for model and provider use. No monitoring. |
 
 ## NIST SP 800-53 Rev. 5
 
