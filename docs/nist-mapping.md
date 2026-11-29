@@ -11,6 +11,11 @@ features may be relevant to:
 
 It is a reading aid for people who already use those documents.
 
+**This page is a mapping aid, not an attestation of NIST AI RMF conformance**,
+and not an attestation that any SP 800-53 control is implemented. NIST has not
+reviewed this mapping, and no assessor has evaluated AgentPolicyPack against
+either document.
+
 **This is not legal or compliance advice.** The mapping makes no conformity
 claim of any kind. Using AgentPolicyPack doesn't establish that an organization
 or system has achieved any AI RMF outcome or put any SP 800-53 control in place.
