@@ -25,12 +25,12 @@ doesn't do (see "Not covered").
   workflow run that the `v0.2.0b1` tag push triggered. Features on `main` that are not yet released are listed under
   "Not mapped yet" and are left out of the tables.
 - **AI RMF:** NIST AI 100-1, *Artificial Intelligence Risk Management Framework
-  (AI RMF 1.0)*, January 2023. Subcategory IDs follow the AI RMF Core. The quoted
+  (AI RMF 1.0)*, January 2023, <https://doi.org/10.6028/NIST.AI.100-1>. Subcategory IDs follow the AI RMF Core. The quoted
   subcategory text was checked against the Core tables in the NIST AI 100-1 PDF.
   NIST says a revision of the AI RMF is in progress. This page maps against 1.0
   only. The framework describes itself as voluntary.
 - **SP 800-53:** NIST SP 800-53 Rev. 5, *Security and Privacy Controls for
-  Information Systems and Organizations*. Control IDs and titles were checked
+  Information Systems and Organizations*, <https://doi.org/10.6028/NIST.SP.800-53r5>. Control IDs and titles were checked
   against NIST's OSCAL catalog for Rev. 5 (catalog release 5.2.0). Enhancements
   are written `CM-3(2)`.
 - **Relationship words:** "relevant to" means the feature produces an artifact or
