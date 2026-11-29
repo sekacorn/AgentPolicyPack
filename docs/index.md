@@ -8,3 +8,4 @@ See:
 - `security.md` for the threat model and safe-input rules.
 - `development.md` for local verification commands.
 - `roadmap.md` for planned post-Beta work.
+- `nist-mapping.md` for an unofficial mapping to NIST AI RMF 1.0 and SP 800-53 Rev. 5 (not legal or compliance advice).
