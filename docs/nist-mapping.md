@@ -1,8 +1,8 @@
-# NIST informative mapping
+# NIST unofficial mapping
 
-Status: **accepted by the owner (2026-11-29).** Re-check on every release (see Maintenance).
+Status: **maintained mapping, reviewed by the project owner.** Re-check on every release (see Maintenance).
 
-This page is an **informative mapping**. It shows where released AgentPolicyPack
+This page is an **unofficial mapping**. It shows where released AgentPolicyPack
 features may be relevant to:
 
 - the four functions of the NIST AI Risk Management Framework (AI RMF 1.0, NIST
@@ -46,7 +46,7 @@ doesn't do (see "Not covered").
 
 | ID | Feature (0.2.0b1) | Where |
 |---|---|---|
-| F1 | Safe, bounded loading of YAML and JSON bundles and requests: size limits, bounded structure, duplicate-key rejection, no YAML anchors, aliases or explicit tags, and strict models that reject unknown fields. | `docs/security.md` |
+| F1 | Bounded, strict loading of YAML and JSON bundles and requests: size limits, bounded structure, duplicate-key rejection, no YAML anchors, aliases or explicit tags, and strict models that reject unknown fields. | `docs/security.md` |
 | F2 | Structural and semantic validation and lint, with stable finding codes. | `agentpolicy validate`, `agentpolicy lint` |
 | F3 | Fail-closed evaluation. An invalid bundle evaluates to `indeterminate` with a deny-equivalent `effective_decision`. `default_decision` defaults to `deny`. | `docs/policy-format.md` |
 | F4 | Target matching on subjects (IDs, roles, trust levels), actions, resources, tools, models (provider, name, family, hosting), providers (name, trust level) and environments. | `targets` |
@@ -108,7 +108,7 @@ AgentPolicyPack doesn't block, log, store, notify or review anything by itself.
 | CM-7 | Least Functionality | F3, F4 | Tool and action allow-lists, with deny-by-default, can restrict which agent capabilities are permitted. Partial. |
 | SA-9 | External System Services | F4 | Provider and model targets can restrict which external model services a request may use. The provider and its controls are outside this library. |
 | SA-11 | Developer Testing and Evaluation | F9 | Policy tests and coverage, for the policy layer only. |
-| SC-24 | Fail in Known State | F3 | An invalid bundle gives a deny-equivalent `indeterminate`, a known safe result, for the policy decision only. |
+| SC-24 | Fail in Known State | F3 | An invalid bundle gives a deny-equivalent `indeterminate`, a known, defined result, for the policy decision only. |
 | SI-7 | Software, Firmware, and Information Integrity | F8 | A bundle digest can show that a bundle differs from a trusted digest held elsewhere. Partial: bundles are not signed in 0.2.0b1. |
 | SI-10 | Information Input Validation | F1, F2 | Bundles and requests are untrusted input: bounded, strictly parsed and validated. This covers inputs to this library only. |
 
@@ -146,6 +146,6 @@ Limitations section of the README.
   any feature that changes.
 - Cite control IDs exactly as the OSCAL catalog gives them. Don't paraphrase
   them into new IDs.
-- Wording rules for this page: call it an "informative mapping", and use
+- Wording rules for this page: call it an "unofficial mapping", and use
   "relevant to" or "partial". Don't use words that state or imply a conformity
   result.
