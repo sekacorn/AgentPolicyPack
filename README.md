@@ -1,6 +1,6 @@
 # AgentPolicyPack
 
-**English** · [简体中文](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.zh-CN.md) · [日本語](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.ja.md) · [한국어](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.ko.md) · [Español](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.es.md) · [Português (Brasil)](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.pt-BR.md) · [Français](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.fr.md) · [Deutsch](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.de.md)
+**English** · [简体中文](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.zh-CN.md) · [日本語](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.ja.md) · [한국어](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.ko.md) · [Español](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.es.md) · [Português (Brasil)](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.pt-BR.md) · [Français](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.fr.md) · [Deutsch](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.de.md) · [العربية](https://github.com/sekacorn/AgentPolicyPack/blob/main/README.ar.md)
 
 AgentPolicyPack lets organizations define, test, and carry AI-agent governance rules across models, frameworks, providers, and deployment environments.
 
